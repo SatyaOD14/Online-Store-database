@@ -1,0 +1,38 @@
+-- Create database
+CREATE DATABASE OnlineStore;
+USE OnlineStore;
+
+-- Customers table
+CREATE TABLE Customers (
+    customer_id INT PRIMARY KEY,
+    name VARCHAR(50),
+    city VARCHAR(50)
+);
+
+-- Products table
+CREATE TABLE Products (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(50),
+    price DECIMAL(10,2)
+);
+
+-- Orders table
+CREATE TABLE Orders (
+    order_id INT PRIMARY KEY,
+    customer_id INT,
+    product_id INT,
+    quantity INT,
+    FOREIGN KEY (customer_id) REFERENCES Customers(customer_id),
+    FOREIGN KEY (product_id) REFERENCES Products(product_id)
+);
+
+-- Insert sample data
+INSERT INTO Customers VALUES (1, 'Satya', 'Bhubaneswar');
+INSERT INTO Products VALUES (101, 'Laptop', 50000);
+INSERT INTO Orders VALUES (1001, 1, 101, 2);
+
+-- JOIN query
+SELECT c.name, p.product_name, o.quantity
+FROM Orders o
+JOIN Customers c ON o.customer_id = c.customer_id
+JOIN Products p ON o.product_id = p.product_id;
